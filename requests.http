@@ -1,5 +1,41 @@
-### Health check
-GET http://localhost:3000/health
+### POST válido sobre el Helipuerto Z01 (alerta Z01, distancia 0) → 201
+POST http://localhost:3000/drones
+Content-Type: application/json
 
-### Ruta inexistente (debería dar 404 con formato de error estándar)
-GET http://localhost:3000/api/no-existe
+{ "id": "DRN105", "latitud": -34.6037, "longitud": -58.3816, "altura": 45 }
+
+### Mismo dron, ahora por encima de la alturaMaxima (150) → 200, alerta null
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{ "id": "DRN105", "latitud": -34.6037, "longitud": -58.3816, "altura": 200 }
+
+### POST válido lejos de toda zona → 201, alerta null
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{ "id": "DRN106", "latitud": -34.7, "longitud": -58.5, "altura": 10 }
+
+### POST inválido: id de 5 caracteres → 400 { guardado: false }
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{ "id": "DRN10", "latitud": -34.6037, "longitud": -58.3816, "altura": 45 }
+
+### POST inválido: altura negativa → 400 { guardado: false }
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{ "id": "DRN107", "latitud": -34.6037, "longitud": -58.3816, "altura": -1 }
+
+### POST inválido: latitud como string → 400 { guardado: false }
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{ "id": "DRN108", "latitud": "-34.6", "longitud": -58.3816, "altura": 5 }
+
+### Listar drones → 200
+GET http://localhost:3000/drones
+
+### Ruta inexistente → 404
+GET http://localhost:3000/zonas
