@@ -42,4 +42,4 @@ Las capas internas (`useCases`, `models`) no importan DAOs concretos ni Express.
 
 `main` (estable) · `develop` (integración) · `feature/*` (desde `develop`, merge con `--no-ff`).
 
-# SOS UN GRAN PROFE OSVALDO, MAS ALLA DE LA NOTA FUE UN GUSTO TENERTE DE PROFE!!
+# SOS UN GRAN PROFE OSVALDO, MAS ALLA DE LA NOTA FUE UN GUSTO CURSAR CON UD!!
